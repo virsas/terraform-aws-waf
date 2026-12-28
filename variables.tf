@@ -1,13 +1,13 @@
 variable "name" {
-  type = string
+  type        = string
   description = "The name of the AWS WAFv2 web ACL."
-  default = "vss-web-acl"
+  default     = "vss-web-acl"
 }
 
 variable "scope" {
-  type = string
+  type        = string
   description = "The scope of the web ACL. Valid values are `REGIONAL` or `CLOUDFRONT`."
-  default = "REGIONAL"
+  default     = "REGIONAL"
   validation {
     condition     = contains(["REGIONAL", "CLOUDFRONT"], var.scope)
     error_message = "Valid values for scope are 'REGIONAL' or 'CLOUDFRONT'."
@@ -15,9 +15,9 @@ variable "scope" {
 }
 
 variable "default_action" {
-  type = string
+  type        = string
   description = "The default action to take if no rules match. Valid values are `allow` or `block`."
-  default = "allow"
+  default     = "allow"
   validation {
     condition     = var.default_action == "allow" || var.default_action == "block"
     error_message = "Valid values for default_action are 'allow' or 'block'."
@@ -25,19 +25,19 @@ variable "default_action" {
 }
 
 variable "cloudwatch_metrics_enabled" {
-  type    = bool
-  default = true
+  type        = bool
+  default     = true
   description = "Whether to enable CloudWatch metrics for the web ACL. Default is true."
 }
 
 variable "sampled_requests_enabled" {
-  type    = bool
-  default = false
+  type        = bool
+  default     = false
   description = "Whether to enable request sampling for the web ACL. Default is false."
 }
 
 variable "resource_arn" {
-  type = string
+  type        = string
   description = "The Amazon Resource Name (ARN) of the resource to associate with the web ACL. This can be an Application Load Balancer, an Amazon API Gateway REST API, or an Amazon Cognito user pool."
 }
 
@@ -51,8 +51,8 @@ variable "rules" {
     cloudwatch_metrics_enabled = bool
     sampled_requests_enabled   = bool
     # Configurations for specific rule types
-    vendor                     = optional(string)
-    excluded_rules             = optional(list(string))
+    vendor         = optional(string)
+    excluded_rules = optional(list(string))
     # ... add configurations for other types as needed ...
   }))
   description = <<EOF

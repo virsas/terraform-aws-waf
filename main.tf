@@ -1,6 +1,6 @@
 resource "aws_wafv2_web_acl" "vss" {
-  name     = var.name
-  scope    = var.scope
+  name  = var.name
+  scope = var.scope
 
   dynamic "default_action" {
     for_each = var.default_action == "allow" ? [1] : []
