@@ -18,13 +18,13 @@ A Terraform module for managing an [AWS WAFv2](https://docs.aws.amazon.com/waf/l
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.8, < 7.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.0, < 7.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.8, < 7.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.0, < 7.0 |
 
 ---
 
@@ -39,7 +39,7 @@ Protect an Application Load Balancer with the AWS common rule set, keeping the m
 
 ```hcl
 module "waf" {
-  source = "git::https://github.com/virsas/terraform-aws-waf.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-waf.git?ref=v3.0"
 
   name         = "vss-application-acl"
   scope        = "REGIONAL"
@@ -66,7 +66,7 @@ Block by default, stack several AWS managed rule groups and exclude individual r
 
 ```hcl
 module "waf_strict" {
-  source = "git::https://github.com/virsas/terraform-aws-waf.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-waf.git?ref=v3.0"
 
   name           = "vss-application-acl-strict"
   scope          = "REGIONAL"
@@ -120,7 +120,7 @@ Evaluate a new managed rule group without blocking traffic by setting the overri
 
 ```hcl
 module "waf_monitoring" {
-  source = "git::https://github.com/virsas/terraform-aws-waf.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-waf.git?ref=v3.0"
 
   name           = "vss-application-acl-monitoring"
   scope          = "REGIONAL"
